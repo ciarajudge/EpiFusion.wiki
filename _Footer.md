@@ -1,0 +1,1 @@
+EpiFusion is a program for implementing a joint inference infrastructure for modelling epidemic trajectories using particle filtering.
