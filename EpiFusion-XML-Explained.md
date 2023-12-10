@@ -1,4 +1,4 @@
-EpiFusion used Extensible Markup Language (XML) files as it's input. This file will contain the data, parameters, and priors for the program to run. BEAST users will be familiar with this format, but EpiFusion is a much more basic program so unfortunately we don't have a nice GUI to build your XML files with (yet!).
+EpiFusion used Extensible Markup Language (XML) files as it's input. This file will contain the data, parameters, and priors for the program to run. BEAST users will be familiar with this format, but EpiFusion is a much more basic program so unfortunately we don't have a nice GUI to build your XML files with (yet!). First you should take a look at [this example XML file](https://github.com/ciarajudge/EpiFusion/blob/main/examples/introduction-example.xml) to get a general idea of the format, then come back here to understand more about each component.
 
 # General Structure
 EpiFusion XML has 5 sections: loggers, data, analysis, parameters and priors.
