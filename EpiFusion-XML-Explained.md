@@ -3,10 +3,10 @@ EpiFusion used Extensible Markup Language (XML) files as it's input. This file w
 # General Structure
 EpiFusion XML has 5 sections: loggers, data, analysis, parameters and priors.
 
-## Loggers
+# Loggers
 The loggers section dictates the program output, specifically the filestem for output files (`<fileBase>`). Unless you specify a filepath in `fileBase`, the output files will be written to your working directory. This can be anything, but avoid the usual folder naming trouble makers (spaces, slashes, etc).
 
-## Data
+# Data
 The data section is for providing case incidence data, a phylogenetic tree, and how you wish to weight their contribution to the model.
 ### Incidence
 Provide incidence to the model using the `<incidence>` tag, with incidence data separated by spaces like so:
@@ -26,7 +26,7 @@ The data block also allows you to set the 'influence' each set of data has over 
 <changetimes>0</changetimes>
 ```
 
-## Analysis
+# Analysis
 The analysis block is another block you probably won't have to change from the default. It will usually look like this:
 ```
   <analysis>
@@ -39,7 +39,7 @@ Most analyses will use `looseformbeta` as the type. This means you don't want to
 
 You can also specify the `start` and `end` time of the analysis (in days) if you have data covering a timeframe longer than what you are interested in - this is mainly for epi only analyses.
 
-## Parameters
+# Parameters
 There are **a lot** of parameters to choose from for your analysis, and this and the priors block are the ones you will likely be editing the most - so get familiar. Here's what it looks like:
 ```
   <parameters>
@@ -89,7 +89,7 @@ This is way to limit the size of the modelled epidemic while we deal with a new 
 ### samplingsAsRemovals
 If you are modelling sampling events on the tree as removals from the infected population, this should be 1. Otherwise set it to 0.
 
-## Priors
+# Priors
 The priors block is where you provide priors and other parameterisations for the rates of the particle filter process model. You can provide a number of different priors, but you definitely must include a `gamma`, `psi` and `phi`. All priors need two things: whether or not the rate has a step-change (`stepchange`), and then details on how the rate is distributed (`disttype` and associated info). For example, here is a gamma parameterisation where the rate stays constant over time (no step-change) and a truncated normal distribution with mean 0.143, standard deviation 0.03 and lower bound of 0.0.
 ```
       <gamma>
