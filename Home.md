@@ -12,7 +12,7 @@ When you have your EpiFusion XML assembled, you can run the program (provided yo
 `java -jar EpiFusion.jar parameterfilename.xml`
 
 ### Interpreting EpiFusion Output
-EpiFusion will create a directory within your working directory that corresponds to the 'fileBase' parameter in your EpiFusion xml file. For every MCMC chain, there will be 6 output files: likelihoods, acceptance, betas, params, rt, and trajectories. We have a number of useful R functions for '[parsing these outputs](https://github.com/ciarajudge/EpiFusion/wiki/Parsing-EpiFusion-Outputs)', available in the 'scripts' folder of the repository (we recommend sourcing 'epifusion_utilities.R'). Someday, we hope to distribute these utilities as an R package.
+EpiFusion will create a directory within your working directory that corresponds to the 'fileBase' parameter in your EpiFusion xml file. For every MCMC chain, there will be 6 output files: likelihoods, acceptance, betas, params, rt, and trajectories. We have a number of useful R functions for [parsing these outputs](https://github.com/ciarajudge/EpiFusion/wiki/Parsing-EpiFusion-Outputs), available in the 'scripts' folder of the repository (we recommend sourcing 'epifusion_utilities.R'). Someday, we hope to distribute these utilities as an R package.
 
 ### Tutorial
-To get to grips with how EpiFusion works, it might be useful to '[follow this tutorial](https://github.com/ciarajudge/EpiFusion/wiki/Tutorial)'.
+To get to grips with how EpiFusion works, it might be useful to [follow this tutorial](https://github.com/ciarajudge/EpiFusion/wiki/Tutorial).
