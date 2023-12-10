@@ -40,6 +40,54 @@ Most analyses will use `looseformbeta` as the type. This means you don't want to
 You can also specify the `start` and `end` time of the analysis (in days) if you have data covering a timeframe longer than what you are interested in - this is mainly for epi only analyses.
 
 ## Parameters
+There are **a lot** of parameters to choose from for your analysis, and this and the priors block are the ones you will likely be editing the most - so get familiar. Here's what it looks like:
+```
+  <parameters>
+    <numParticles>200</numParticles>
+    <numSteps>5000</numSteps>
+    <numThreads>12</numThreads>
+    <numChains>4</numChains>
+    <stepCoefficient>0.05</stepCoefficient>
+    <epiOnly>false</epiOnly>
+    <phyloOnly>false</phyloOnly>
+    <grainyEpi>true</grainyEpi>
+    <resampleEvery>7</resampleEvery>
+    <logEvery>10</logEvery>
+    <segmentedDays>true</segmentedDays>
+    <numInitialisationAttempts>20</numInitialisationAttempts> //now redundant
+    <maxEpidemicSize>50000</maxEpidemicSize>
+    <samplingsAsRemovals>1</samplingsAsRemovals>
+  </parameters>
+```
+Now let's go through each component in turn.
+### numParticles
+Does what it says on the tin: numParticles sets the number of particles for the particle filter. 100-200 particles usually works fine, if you are expecting unpredictable movements it's usually helpful to aim towards the higher end.
+### numSteps
+Number of steps of the MCMC. The particle filter does a lot of heavy lifting fitting wise, so 2000-5000 steps often does the trick.
+### numThreads
+Number of threads to use during the parallelised particle filter steps. This number should be divisible by the `<numChains>`, if you want each chain to run together nicely.
+### numChains
+Number of MCMC chains to run. Standard practice is around 4.
+### stepCoefficient
+Coefficient of the MCMC step sizes for generating new proposals. Currently the MCMC sampler is basic Metropolis Hastings so you might have to mess around with this step-size to find what works best.
+### epiOnly
+Set it to true if you want to run an case incidence only analysis. If it, and `phyloOnly` are both `false`, a combined analysis will be run.
+### phyloOnly
+Set it to true if you want to run a tree only analysis. If it, and `epiOnly` are both `false`, a combined analysis will be run.
+### grainyEpi
+This is a legacy parameter we just haven't had time to remove. Keep it set to true and don't worry about it!
+### resampleEvery
+This sets the number of days between each particle resampling. 7 days has worked nicely for us so far, and gels nicely with weekly case incidence counts.
+### logEvery
+This sets the frequency at which the program logs the state of the MCMC to the output files (and prints to console).
+### segmentedDays
+This makes a minor change to the phylogenetic likelihood implementation. When it is `false`, the phylogenetic weighting is done in discrete daily increments, but if you have a tree with a lot happening (multiple internal or external nodes per day) then `<segmentedDays>true</segmentedDays>` breaks down the days into slightly finer chunks which can help with your MCMC acceptance rate when prevalence is low. It's generally better safe than sorry to keep segmentedDays as true, it just marginally slows down the analysis (very slightly).
+### numInitialisationAttempts
+Another legacy parameter. Just ignore it!
+### maxEpidemicSize
+This is way to limit the size of the modelled epidemic while we deal with a new and weird bug where large epidemics slow down the inference (there is no valid computational reason for this, and we are working on fixing this asap)
+### samplingsAsRemovals
+If you are modelling sampling events on the tree as removals from the infected population, this should be 1. Otherwise set it to 0.
 
 ## Priors
 
