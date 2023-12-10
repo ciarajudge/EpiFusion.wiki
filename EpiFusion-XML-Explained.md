@@ -35,7 +35,7 @@ The analysis block is another block you probably won't have to change from the d
     <endTime>null</endTime>
   </analysis>
 ```
-Most analyses will use `looseformbeta` as the type. This means you don't want to set any expectations for the movements beta (the daily rate of infection) will make. So, each particle in the particle filter will each have their own beta, which will vary over time in a random walk and yield a unique beta trajectory (you can parameterise the nature of this random walk in `priors`).
+Most analyses will use `looseformbeta` as the type. This means you don't want to set any expectations for the movements beta (the daily rate of infection) will make. So, each particle in the particle filter will each have their own beta, which will vary over time in a random walk and yield a unique beta trajectory (you can parameterise the nature of this random walk in `priors`). There is also `invlogisticbeta`, which you can use if you expect beta to follow the form of a logistic curve, but in practice this will be very rare.
 
 You can also specify the `start` and `end` time of the analysis (in days) if you have data covering a timeframe longer than what you are interested in - this is mainly for epi only analyses.
 
@@ -90,4 +90,171 @@ This is way to limit the size of the modelled epidemic while we deal with a new 
 If you are modelling sampling events on the tree as removals from the infected population, this should be 1. Otherwise set it to 0.
 
 ## Priors
+The priors block is where you provide priors and other parameterisations for the rates of the particle filter process model. You can provide a number of different priors, but you definitely must include a `gamma`, `psi` and `phi`. All priors need two things: whether or not the rate has a step-change (`stepchange`), and then details on how the rate is distributed (`disttype` and associated info). For example, here is a gamma parameterisation where the rate stays constant over time (no step-change) and a truncated normal distribution with mean 0.143, standard deviation 0.03 and lower bound of 0.0.
+```
+      <gamma>
+          <disttype>TruncatedNormal</disttype>
+          <mean>0.143</mean>
+          <standarddev>0.03</standarddev>
+          <lowerbound>0.0</lowerbound>
+          <stepchange>false</stepchange>
+      </gamma>  
+```
+### Distribution Options
+There are a number of different distribution options available with more being added all the time. 
+Here is what's currently available:
+1. Normal
+2. Truncated Normal
+3. Poisson
+4. Uniform
+5. Uniform Discrete
+6. Fixed Parameter (this is if you want to fix a parameter, i.e. not infer it)
+
+And here's an example of how each of them could be parameterised:
+```
+      <exampleparam>
+          <disttype>Normal</disttype>
+          <mean>0.143</mean>
+          <standarddev>0.03</standarddev>
+          <stepchange>false</stepchange>
+      </exampleparam>
+
+      <exampleparam>
+          <disttype>TruncatedNormal</disttype>
+          <mean>0.143</mean>
+          <standarddev>0.03</standarddev>
+          <lowerbound>0.0</lowerbound>
+          <stepchange>false</stepchange>
+      </exampleparam>
+
+      <exampleparam>
+          <disttype>Poisson</disttype>
+          <mean>500</mean>
+          <stepchange>false</stepchange>
+      </exampleparam>
+
+      <exampleparam>
+          <disttype>Uniform</disttype>
+          <min>0.1</min>
+          <max>0.8</max>
+          <stepchange>false</stepchange>
+      </exampleparam>
+
+      <exampleparam>
+          <disttype>UniformDiscrete</disttype>
+          <min>400</min>
+          <max>600</max>
+          <stepchange>false</stepchange>
+      </exampleparam>
+
+      <exampleparam>
+          <disttype>FixedParameter</disttype>
+          <value>0.15</value>
+          <stepchange>false</stepchange>
+      </exampleparam>
+```
+
+### Parameterising beta
+For `looseformbeta` analyses types, which we recommend using most of the time, you'll also need to provide an `initialBeta` parameter and `betaJitter`, which gives particles their initial beta value, and specifies the 'freedom' of the random walk. Those will look like this:
+```
+      <initialBeta>
+          <stepchange>false</stepchange>
+          <disttype>Uniform</disttype>
+          <min>0.05</min>
+          <max>0.3</max>
+      </initialBeta>
+      <betaJitter>
+          <stepchange>false</stepchange>
+          <disttype>Uniform</disttype>
+          <min>0.001</min>
+          <max>0.05</max>
+      </betaJitter>
+```
+If you are fitting beta as an inverse logistic function, it is parameterised a little differently (you provide priors for the three parameters of the inverse logistic curve:
+```
+      <a>
+        <stepchange>false</stepchange>
+          <disttype>Normal</disttype>
+          <mean>0.047</mean>
+          <standarddev>0.01</standarddev>
+      </a>
+      <b>
+        <stepchange>false</stepchange>
+        <disttype>Normal</disttype>
+        <mean>-0.06</mean>
+        <standarddev>0.01</standarddev>
+      </b>
+      <c>
+        <stepchange>false</stepchange>
+        <disttype>Normal</disttype>
+        <mean>0.4</mean>
+        <standarddev>0.1</standarddev>
+      </c>
+```
+
+### Introducing rate changes
+The previous examples showed had the rates as constant over time (`stepchange = false`). When you introduce a step-change by changing the parameter to `true`, you then need to set priors for each interval, and the interval change times. This moves `disttype` and the associated tags inside new XML nodes called `changetime` and `distribs`. The best way to explain this is with an example.
+First lets look at this parameterisation of psi, where psi is constant over time and has a truncated normal distribution:
+```
+      <psi>
+          <stepchange>false</stepchange>
+          <disttype>TruncatedNormal</disttype>
+          <mean>0.00025</mean>
+          <standarddev>0.00005</standarddev>
+          <lowerbound>0.0</lowerbound>
+      </psi>
+``` 
+Let's introduce a step-change where we expect psi to increase 10x at a specific time (day 35). First we set `stepchange` to `true`, then add `changetime` and `distribs` tags, inside which we set individual priors for the rates in each interval, and the interval times. These are now wrapped in tags `<x[n]>`, starting at `n=0` and counting up for every extra interval or rate you are adding. You can specify as many changetimes as you like, but you should have one more `distribs` element than the number of `changetime` elements.
+```
+<psi>
+        <stepchange>true</stepchange>
+        <changetime>
+          <x0>
+            <disttype>FixedParameter</disttype>
+            <value>35</value>
+          </x0>
+        </changetime>
+        <distribs>
+          <x0>
+            <disttype>TruncatedNormal</disttype>
+            <mean>0.00025</mean>
+            <standarddev>0.00005</standarddev>
+            <lowerbound>0.0</lowerbound>
+          </x0>
+          <x1>
+            <disttype>TruncatedNormal</disttype>
+            <mean>0.0025</mean>
+            <standarddev>0.0005</standarddev>
+            <lowerbound>0.0</lowerbound>
+          </x1>
+        </distribs>
+      </psi>
+```
+Finally, let's assume we don't know the time of the step-change, and we want to infer it. The result is the exact same as above, but `changetime` `<x0>` is now no longer a `FixedParameter`, but instead a `Poisson`.
+
+```
+<psi>
+        <stepchange>true</stepchange>
+        <changetime>
+          <x0>
+            <disttype>Poisson</disttype>
+            <mean>35</mean>
+          </x0>
+        </changetime>
+        <distribs>
+          <x0>
+            <disttype>TruncatedNormal</disttype>
+            <mean>0.00025</mean>
+            <standarddev>0.00005</standarddev>
+            <lowerbound>0.0</lowerbound>
+          </x0>
+          <x1>
+            <disttype>TruncatedNormal</disttype>
+            <mean>0.0025</mean>
+            <standarddev>0.0005</standarddev>
+            <lowerbound>0.0</lowerbound>
+          </x1>
+        </distribs>
+      </psi>
+```
 
