@@ -10,7 +10,7 @@ For each MCMC chain, EpiFusion will give you the following output files:
 ## How do I interpret the output?
 We have a number of useful R functions for parsing through the output which are in the epifusion_utilities.R script, to load these just run
 ```
-source('epifusion_utilities.R')
+source('EpiFusion_utilities.R')
 ```
 in an R session where your working directory has this script. Someday we hope to package these functions in an R package, but for now the script has everything you should need.
 
