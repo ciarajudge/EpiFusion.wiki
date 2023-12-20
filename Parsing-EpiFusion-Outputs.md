@@ -19,104 +19,139 @@ Here's a guide to all the functions in EpiFusion_utilities.R.
 
 ## Loading Functions
 ### loadlikelihoods()
-_Description:_ Loads the log likelihood values for each MCMC sample on each chain.
-_Input:_ A filepath to an EpiFusion outputs folder
--Output:_ A list of length (number of chains), of vectors of length (number of MCMC samples per chain). The values of these vectors are the log likelihood of that chain at that MCMC sample.
+*_Description:_ Loads the log likelihood values for each MCMC sample on each chain.
+*_Input:_ A filepath to an EpiFusion outputs folder
+*_Output:_ A list of length (number of chains), of vectors of length (number of MCMC samples per chain). The values of these vectors are the log likelihood of that chain at that MCMC sample.
 ```
 likelihoods <- loadlikelihoods('epifusionoutputs/')
 ```
 
 ### loadtrajectoriesfromfile()
-_Description:_ Loads the trajectories contained in a trajectories csv file
-_Input:_ The name of the trajectory file and  filepath to an EpiFusion outputs folder
--Output:_ A table of infection trajectories for one chain.
+*_Description:_ Loads the trajectories contained in a trajectories csv file
+*_Input:_ The name of the trajectory file and  filepath to an EpiFusion outputs folder
+*_Output:_ A table of infection trajectories for one chain.
 ```
 trajectories <- loadtrajectoriesfromfile('trajectories_chain0.csv','epifusionoutputs/')
 ```
 
 ### loadtrajectoriesminusburnin()
-_Description:_ Loads the trajectories of all chains minus the burn-in
-_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
--Output:_ A table of infection trajectories across all chains and minus burn-in.
+*_Description:_ Loads the trajectories of all chains minus the burn-in
+*_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
+*_Output:_ A table of infection trajectories across all chains and minus burn-in.
 ```
 trajectories <- loadtrajectoriesminusburnin('epifusionoutputs/', 0.1)
 ```
 
 ### loadtrajectoriesminusburninseparate()
-_Description:_ Loads the trajectories of all chains minus the burn-in, but keeps them separate in a list
-_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
--Output:_ A list of tables of infection trajectories minus burn-in, with one table per chain.
+*_Description:_ Loads the trajectories of all chains minus the burn-in, but keeps them separate in a list
+*_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
+*_Output:_ A list of tables of infection trajectories minus burn-in, with one table per chain.
 ```
 trajectories <- loadtrajectoriesminusburninseparate('epifusionoutputs/', 0.1)
 ```
 
 ### loadrtsfromfile()
-_Description:_ Loads the Rts contained in a rts csv file - note, these are the rts from the renewal equation method.
-_Input:_ The name of the rt file and  filepath to an EpiFusion outputs folder
--Output:_ A table of rt trajectories for one chain.
+*_Description:_ Loads the Rts contained in a rts csv file - note, these are the rts from the renewal equation method.
+*_Input:_ The name of the rt file and  filepath to an EpiFusion outputs folder
+*_Output:_ A table of rt trajectories for one chain.
 ```
 rts <- loadrtsfromfile('rts_chain0.csv','epifusionoutputs/')
 ```
 
 ### loadrtsminusburnin()
-_Description:_ Loads the rts of all chains minus the burn-in - note, these are the rts from the renewal equation method
-_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
--Output:_ A table of rt trajectories across all chains and minus burn-in.
+*_Description:_ Loads the rts of all chains minus the burn-in - note, these are the rts from the renewal equation method
+*_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
+*_Output:_ A table of rt trajectories across all chains and minus burn-in.
 ```
 rts <- loadrtsminusburnin('epifusionoutputs/', 0.1)
 ```
 
 ### loadbetasfromfile()
-_Description:_ Loads the betas contained in a betas csv file.
-_Input:_ The name of the beta file and  filepath to an EpiFusion outputs folder
--Output:_ A table of beta trajectories for one chain.
+*_Description:_ Loads the betas contained in a betas csv file.
+*_Input:_ The name of the beta file and  filepath to an EpiFusion outputs folder
+*_Output:_ A table of beta trajectories for one chain.
 ```
 betas <- loadbetasfromfile('betas_chain0.csv','epifusionoutputs/')
 ```
 
 ### loadbetasminusburnin()
-_Description:_ Loads the betas of all chains minus the burn-in.
-_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
--Output:_ A table of beta trajectories across all chains and minus burn-in.
+*_Description:_ Loads the betas of all chains minus the burn-in.
+*_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
+*_Output:_ A table of beta trajectories across all chains and minus burn-in.
 ```
 betas <- loadbetasminusburnin('epifusionoutputs/', 0.1)
 ```
 
 ### loadgammasfromfile()
-_Description:_ Loads the gammas contained in a params txt file.
-_Input:_ The name of the params file and  filepath to an EpiFusion outputs folder
--Output:_ A vector of gamma values for one chain.
+*_Description:_ Loads the gammas contained in a params txt file.
+*_Input:_ The name of the params file and  filepath to an EpiFusion outputs folder
+*_Output:_ A vector of gamma values for one chain.
 ```
 gammas <- loadgammasfromfile('params_chain0.csv','epifusionoutputs/')
 ```
 
 ### loadgammasminusburnin()
-_Description:_ Loads the gammas of all chains minus the burn-in.
-_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
--Output:_ A vector of gamma trajectories across all chains and minus burn-in.
+*_Description:_ Loads the gammas of all chains minus the burn-in.
+*_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
+*_Output:_ A vector of gamma values across all chains and minus burn-in.
 ```
 gammas <- loadgammasminusburnin('epifusionoutputs/', 0.1)
 ```
 
 ### loadbetagammartminusburnin()
-_Description:_ Loads the rts of all chains minus the burn-in using the beta/gamma method
-_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
--Output:_ A table of rt trajectories across all chains and minus burn-in.
+*_Description:_ Loads the rts of all chains minus the burn-in using the beta/gamma method
+*_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
+*_Output:_ A table of rt trajectories across all chains and minus burn-in.
 ```
 rts <- loadbetagammartminusburnin('epifusionoutputs/', 0.1)
 ```
 
 ### loadparamsfromfile()
-
+*_Description:_ Loads the parameters contained in a params txt file.
+*_Input:_ The name of the params file and  filepath to an EpiFusion outputs folder
+*_Output:_ A table of parameter values for one chain.
+```
+params <- loadparamsfromfile('params_chain0.csv','epifusionoutputs/')
+```
 ### loadparamsminusburnin()
+*_Description:_ Loads the parameter posteriors of all chains minus the burn-in.
+*_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in
+*_Output:_ A table of parameter values across all chains and minus burn-in.
+```
+params <- loadparamsminusburnin('epifusionoutputs/', 0.1)
+```
 
 ### loadparamsminusburninseparate()
+*_Description:_ Loads the parameter posteriors of all chains minus the burn-in, but keeps them separate in a list.
+*_Input:_ A filepath to an EpiFusion outputs folder and a proportion of each chain to discard as burn-in.
+*_Output:_ A list of table of parameter values and minus burn-in, with one table per chain.
+```
+params <- loadparamsminusburninseparate('epifusionoutputs/', 0.1)
+```
 
-### loadparamsseparate()
-
-### loadparambyname()
+### `loadparamsseparate()`
+*_Description:_ Same as `loadparamsminusburninseparate()`, but does not discard any samples as burn-in.
+*_Input:_ A filepath to an EpiFusion outputs folder.
+*_Output:_ A list of table of parameter values, with one table per chain.
+```
+params <- loadparamsseparate('epifusionoutputs/', 0.1)
+```
 
 ### loadparamfromfilebyname()
+*_Description:_ Loads the values for a specific parameter contained in a params txt file.
+*_Input:_ The name of the params file, a filepath to an EpiFusion outputs folder, and the name of the parameter you are interested in.
+*_Output:_ A vector of the parameter values for one chain.
+```
+params <- loadparamfromfilebyname('params_chain0.csv','epifusionoutputs/', 'psi')
+```
+
+### loadparambyname()
+*_Description:_ Loads the values for a specific parameter across all chains minus the burn-in.
+*_Input:_ A filepath to an EpiFusion outputs folder, and the name of the parameter you are interested in.
+*_Output:_ A vector of the parameter values across all chains.
+```
+params <- loadparambyname('epifusionoutputs/', 'psi')
+```
 
 ## Plotting Functions
 ### plottrajectoriesfromtable()
