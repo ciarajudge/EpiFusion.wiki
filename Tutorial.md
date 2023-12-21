@@ -16,6 +16,7 @@ java -jar EpiFusionv0.0.3.jar introduction-example.xml
 _The jar file I name here is the latest release (v0.0.3)_
 
 The output should look something like this, and the analysis should take around 20 minutes to run.
+
 <img width="909" alt="Screenshot 2023-12-20 at 13 02 00" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/f172abf3-aee3-4466-a3a1-960f74ba5d11">
 
 ## 4. Parse Outputs
