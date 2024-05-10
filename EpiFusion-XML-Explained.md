@@ -1,10 +1,11 @@
 EpiFusion used Extensible Markup Language (XML) files as it's input. This file will contain the data, parameters, and priors for the program to run. BEAST users will be familiar with this format, but EpiFusion is a much more basic program so unfortunately we don't have a nice GUI to build your XML files with (yet!). First you should take a look at [this example XML file](https://github.com/ciarajudge/EpiFusion/blob/main/examples/introduction-example.xml) to get a general idea of the format, then come back here to understand more about each component.
 
 # General Structure
-EpiFusion XML has 5 sections: loggers, data, analysis, parameters and priors.
+EpiFusion XML has 6 sections: loggers, data, analysis, model, parameters and priors.
 
 # Loggers
 The loggers section dictates the program output, specifically the filestem for output files (`<fileBase>`). Unless you specify a filepath in `fileBase`, the output files will be written to your working directory. This can be anything, but avoid the usual folder naming trouble makers (spaces, slashes, etc).
+
 
 # Data
 The data section is for providing case incidence data, a phylogenetic tree, and how you wish to weight their contribution to the model.
@@ -78,8 +79,6 @@ Set it to true if you want to run a tree only analysis. If it, and `epiOnly` are
 This is a legacy parameter we just haven't had time to remove. Keep it set to true and don't worry about it!
 ### `resampleEvery`
 This sets the number of days between each particle resampling. 7 days has worked nicely for us so far, and gels nicely with weekly case incidence counts.
-### `logEvery`
-This sets the frequency at which the program logs the state of the MCMC to the output files (and prints to console).
 ### `segmentedDays`
 This makes a minor change to the phylogenetic likelihood implementation. When it is `false`, the phylogenetic weighting is done in discrete daily increments, but if you have a tree with a lot happening (multiple internal or external nodes per day) then `<segmentedDays>true</segmentedDays>` breaks down the days into slightly finer chunks which can help with your MCMC acceptance rate when prevalence is low. It's generally better safe than sorry to keep segmentedDays as true, it just marginally slows down the analysis (very slightly).
 ### `numInitialisationAttempts`
