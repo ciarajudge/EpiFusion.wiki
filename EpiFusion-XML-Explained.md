@@ -62,6 +62,25 @@ Most analyses will use `looseformbeta` as the type. This means you don't want to
 
 You can also specify the `start` and `end` time of the analysis (in days) if you have data covering a timeframe longer than what you are interested in - this is mainly for epi only analyses.
 
+# Model
+In this block you can customise the model a bit more - as we add improvements to EpiFusion we intend to make it flexible and modular to allow more user control over the model. For now, you can use this block to decide between epidemiological observation models. There are currently two options:
+
+### Poisson
+```
+  <model>
+    <epiObservationModel>poisson</epiObservationModel>
+  </model>
+```
+
+### Negative Binomial
+The negative binomial can be used as a special case of the poisson to account for overdispersion in your data. Currently the overdispersion parameter must be set manually - eventually we hope to offer the ability to infer it.
+```
+  <model>
+    <epiObservationModel>negbinom</epiObservationModel>
+    <overdispersion>10.0</overdispersion>
+  </model>
+```
+
 # Parameters
 There are **a lot** of parameters to choose from for your analysis, and this and the priors block are the ones you will likely be editing the most - so get familiar. Here's what it looks like:
 ```
