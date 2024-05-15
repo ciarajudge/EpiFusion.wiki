@@ -4,7 +4,7 @@ This is a short tutorial to introduce you to using EpiFusion. The materials for 
 Go to the [Releases](https://github.com/ciarajudge/EpiFusion/releases) page of the EpiFusion Github repo and download the [latest executable jar file](https://github.com/ciarajudge/EpiFusion/releases/download/v0.0.3/EpiFusionv0.0.3.jar). Place this file either in your working directory, or somewhere you will be able to point to from your working directory.
 
 ## 2. Download the example XML file
-In the [examples](https://github.com/ciarajudge/EpiFusion/tree/main/examples) folder, you'll find an example XML file for this tutorial called ['baseline_combined.xml'](https://github.com/ciarajudge/EpiFusion/tree/main/examples/baseline_combined.xml). It's of a simple outbreak scenario starting with one infected person, and reaching a peak of around ~2000 infected people. Download this file, which contains the data and parameter settings we will use.
+In the [examples](https://github.com/ciarajudge/EpiFusion/tree/main/examples) folder, you'll find an example XML file for this tutorial called ['baseline_combined.xml'](https://github.com/ciarajudge/EpiFusion/tree/main/examples/baseline_combined.xml). It's of a simple outbreak scenario starting with one infected person, and reaching a peak of around ~3000 infected people. Download this file, which contains the data and parameter settings we will use.
 
 <img width="783" alt="Screenshot 2024-05-15 at 15 12 28" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/bf185fa7-8bc4-472a-a251-ef62ec92ffa9">
 
