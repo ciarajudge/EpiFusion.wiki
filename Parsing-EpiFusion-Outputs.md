@@ -5,7 +5,7 @@ For each MCMC chain, EpiFusion will give you the following output files:
 * rt: csv file where each row is a daily Rt trajectory sampled from the MCMC
 * params: txt file where each column is an MCMC parameter, and each row is an MCMC sample
 * likelihoods: txt file of the posterior likelihoods from each MCMC step
-* acceptance: txt file where each line logs if the MCMC step was accepted (1) or rejected (0)
+* acceptance: txt file where each line logs the acceptance rate of steps between MCMC samples
 * completed: txt file where each line logs if the particle filter step was completed or quit due to particle depletion
 * positivetests (only for combined or epi-only analyses): csv file where each row is simulated case incidence by the model which was compared to the observed case incidence
 
