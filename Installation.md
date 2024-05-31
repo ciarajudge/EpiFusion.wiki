@@ -6,8 +6,16 @@ Open a terminal window and type
 ```
 echo $PATH
 ```
-Navigate to one of the filepaths that appears, again it will probably be something like `/usr/local/bin`. Then type
+
+Navigate to one of the filepaths that appears, again it will probably be something like `/usr/local/bin`. Then you want to make a bash script that will run EpiFusion and pass whatever arguments to it. You can do this with a text editor like 'nano' or 'vim'. The bash script can be called anything, but it should contain the following content:
 ```
-ln -s /path/to/wherever/EpiFusion/jarfile/is EpiFusion
+#!/bin/bash
+java -jar /absolute/path/to/EpiFusion/jar/file.jar "$@"
 ```
+
+Then you want to create a symbolic link between this script and the keyword 'EpiFusion'. You can do that by typing the following command:
+```
+ln -s /path/to/wherever/the/bash/script/was/made EpiFusion
+```
+
 Now you should be able to call EpiFusion from anywhere in your system.
