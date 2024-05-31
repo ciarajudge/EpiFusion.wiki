@@ -16,5 +16,9 @@ java -jar EpiFusion.jar parameterfilename.xml
 ### Interpreting EpiFusion Output
 EpiFusion will create a directory within your working directory that corresponds to the 'fileBase' parameter in your EpiFusion xml file. For every MCMC chain, there will be 6 output files: likelihoods, acceptance, betas, params, rt, and trajectories. We have a number of useful R functions for parsing EpiFusion output available in the [EpiFusionUtilities R package](https://github.com/ciarajudge/EpiFusionUtilities), which can be installed via devtools using the R command `install::devtools('EpiFusionUtilities')`.
 
-### Tutorial
-To get to grips with how EpiFusion works, it might be useful to [follow this tutorial](https://github.com/ciarajudge/EpiFusion/wiki/Tutorial).
+### Tutorials
+To get to grips with how EpiFusion works, it might be useful to follow some tutorials:
+
+* [Tutorial 1 - Running an Existing XML ](https://github.com/ciarajudge/EpiFusion/wiki/Baseline-Tutorial):
+* [Tutorial 1 - Running an Existing XML ](https://github.com/ciarajudge/EpiFusion/wiki/Baseline-Tutorial):
+* [Tutorial 1 - Running an Existing XML ](https://github.com/ciarajudge/EpiFusion/wiki/Baseline-Tutorial):
