@@ -11,7 +11,7 @@ In the [examples/Tutorial_1](https://github.com/ciarajudge/EpiFusion/tree/main/e
 ## 3. Run EpiFusion
 Run EpiFusion from the command line with the command:
 ```
-java -jar EpiFusionv0.0.4.jar introduction-example.xml
+java -jar EpiFusionv0.0.4.jar baseline_combined.xml
 ```
 _The jar file I name here is the latest release (v0.0.4)_
 
