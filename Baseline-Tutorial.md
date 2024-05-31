@@ -1,10 +1,10 @@
 This is a short tutorial to introduce you to using EpiFusion. The materials for this tutorial are in the [examples](https://github.com/ciarajudge/EpiFusion/tree/main/examples) folder of the GitHub Repository.
 
 ## 1. Download an EpiFusion jar file
-Go to the [Releases](https://github.com/ciarajudge/EpiFusion/releases) page of the EpiFusion Github repo and download the [latest executable jar file](https://github.com/ciarajudge/EpiFusion/releases/download/v0.0.3/EpiFusionv0.0.3.jar). Place this file either in your working directory, or somewhere you will be able to point to from your working directory.
+Go to the [Releases](https://github.com/ciarajudge/EpiFusion/releases) page of the EpiFusion Github repo and download the [latest executable jar file](https://github.com/ciarajudge/EpiFusion/releases/download/v0.0.4/EpiFusionv0.0.4.jar). Place this file either in your working directory, or somewhere you will be able to point to from your working directory.
 
 ## 2. Download the example XML file
-In the [examples](https://github.com/ciarajudge/EpiFusion/tree/main/examples) folder, you'll find an example XML file for this tutorial called ['baseline_combined.xml'](https://github.com/ciarajudge/EpiFusion/tree/main/examples/baseline_combined.xml). It's of a simple outbreak scenario starting with one infected person, and reaching a peak of around ~3000 infected people. Download this file, which contains the data and parameter settings we will use.
+In the [examples/Tutorial_1](https://github.com/ciarajudge/EpiFusion/tree/main/examples/Tutorial_1) folder, you'll find an example XML file for this tutorial called ['baseline_combined.xml'](https://github.com/ciarajudge/EpiFusion/tree/main/examples/Tutorial_1/baseline_combined.xml). It's of a simple outbreak scenario starting with one infected person, and reaching a peak of around ~3000 infected people. Download this file, which contains the data and parameter settings we will use.
 
 <img width="783" alt="Screenshot 2024-05-15 at 15 12 28" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/bf185fa7-8bc4-472a-a251-ef62ec92ffa9">
 
@@ -20,7 +20,7 @@ The output should look something like this, and the analysis should take around 
 <img width="923" alt="Screenshot 2024-05-15 at 15 15 05" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/824bc62b-2458-4af8-9625-566a11c91406">
 
 ## 4. Parse Outputs
-When the run is finished, (or if you're in a rush you can find sample outputs [here](https://github.com/ciarajudge/EpiFusion/tree/main/examples/baseline_combined_example_results)), you should have a newly created folder called `baseline_combined_example`.
+When the run is finished, (or if you're in a rush you can find sample outputs [here](https://github.com/ciarajudge/EpiFusion/tree/main/examples/Tutorial_1/baseline_combined_example_results)), you should have a newly created folder called `baseline_combined_example`.
 
 For each MCMC chain, EpiFusion will give you the following output files:
 * betas: csv file where each row is a trajectory of rate beta sampled from the MCMC
@@ -34,7 +34,7 @@ For each MCMC chain, EpiFusion will give you the following output files:
 
 EpiFusion will also save a copy of the parameter file used to the output folder, so you can remember exactly what parameters were used and to prevent confusion if you are running a lot of analyses, and a file called 'timings.txt' with the runtime in nanoseconds.
 
-There is an `.Rmd` file called [baseline_tutorial.Rmd](https://github.com/ciarajudge/EpiFusion/blob/main/examples/baseline_tutorial.Rmd) available in the examples folder that will walk you through parsing the outputs of your EpiFusion run. You will use functions from from the [EpiFusionUtilities](https://github.com/ciarajudge/EpiFusionUtilities) package, and you can also find information on parsing the output in the [Parsing EpiFusion Outputs](https://github.com/ciarajudge/EpiFusion/wiki/Parsing-EpiFusion-Outputs) section of the wiki. The Rmd file will walk you through the following steps:
+There is an `.Rmd` file called [baseline_tutorial.Rmd](https://github.com/ciarajudge/EpiFusion/blob/main/examples/Tutorial_1/baseline_tutorial.Rmd) available in the examples folder that will walk you through parsing the outputs of your EpiFusion run. You will use functions from from the [EpiFusionUtilities](https://github.com/ciarajudge/EpiFusionUtilities) package, and you can also find information on parsing the output in the [Parsing EpiFusion Outputs](https://github.com/ciarajudge/EpiFusion/wiki/Parsing-EpiFusion-Outputs) section of the wiki. The Rmd file will walk you through the following steps:
 
 ### 4.1 Loading Raw Input
 Here we load the raw results of our EpiFusion analysis into our R session. This function loads the raw posterior samples for each chain and some other information such as the number of chains etc into our session. We use the `load_raw_epifusion()` function for this, which takes a path to an output folder as it's input:
