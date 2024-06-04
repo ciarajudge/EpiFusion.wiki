@@ -8,18 +8,184 @@ devtools::install_github("https://github.com/ciarajudge/EpiFusionUtilities")
 library(EpiFusionUtilities)
 ```
 
-## The Data
-In the folder for this tutorial you'll find data from a simulated outbreak, beginning on January 1st 2020. In this simulated outbreak, sampling of both genomic sequences and cases was very low for the first 5 weeks, followed by a dramatic scale up in sampling. We'll load it in to our R session and plot it.
+### The Data
+In the folder for this tutorial you'll find data from a simulated outbreak, beginning on January 1st 2020. There is a time rooted phylogenetic tree provided that looks like a typical ML or MCC tree. The internal nodes are unlabelled, and the tips are labelled with format 'SeqX|YYYY-MM-DD' where X is the sequence ID (not particularly important) and sampling dates in format YYYY-MM-DD. There is case incidence in the form of a CSV file with two columns: 'Date' and 'Cases'. In this simulated outbreak, sampling of both genomic sequences and cases was very low for the first 5 weeks, followed by a dramatic scale up in sampling. We'll load it in to our R session and plot it.
 
 ![Screenshot 2024-06-04 at 15 51 50](https://github.com/ciarajudge/EpiFusion/assets/13772991/442ac576-4556-45da-8da3-8ea58e6f0550)
 
-## Step 1: Prep Tree and Incidence for EpiFusion
-First we'll prep the data to into EpiFusion friendly format using a helpful EpiFusionUtilities function.
+## Step 1: Prep tree and incidence for EpiFusion
+First we'll prep the data to into EpiFusion friendly format using a helpful EpiFusionUtilities function, `prepare_epifusion_data`. This function takes your tree object, case incidence object and the date from which you want to start modelling and creates an XML file with your prepped data inside and default EpiFusion parameters inside your current working directory. This file is called 'input.xml' by default but can be renamed to whatever you like.
 
-### Load in tree
-There is a time rooted phylogenetic tree provided in the [Tutorial_2]() folder that looks like a typical ML or MCC tree. The internal nodes are unlabelled, and the tips are labelled with format 'SeqX|YYYY-MM-DD' where X is the sequence ID (not particularly important) and sampling dates in format YYYY-MM-DD. It looks like this:
+``` 
+prepare_epifusion_data(tree, incidence, as.Date("2020-01-01"))
+```
+
+## Step 2: Run our initial parameter file
+Next let's have a look at how this analysis, with our data and default parameterisation, runs. Luckily there is a function in the `EpiFusionUtilities` package which allows you to run the program from within R. This function, `run_epifusion()`, takes the path to an EpiFusion XML file, and the name of your desired output folder, as its arguments. NOTE: this function assumes you have java installed and it is executable from the command line with the command `java`.
+
+You'll find, if this example even runs at all (i.e. successfully initialises past -Infinity), that the parameterisation seems very poorly suited - either the program will 'hang' at -Infinity or it will reject many steps and overall gather a very poor posterior. This is because in our example, on February 4th (Day 35 of the 'outbreak') there was a huge increase (~10 fold) in sampling of both cases and genomic sequences, which we have not parameterised for at all. Also, the sampling values early in the epidemic were too high anyway given our prior knowledge about how the data was generated.
 
 ```
-(((Seq1|2020-02-07:25.34019121,Seq2|2020-02-12:30.56422482):7.515626746,((((((Seq3|2020-02-01:16.2353651,Seq4|2020-02-16:31.70226578):2.518250603,Seq5|2020-02-20:37.88079282):1.343266022,(Seq6|2020-02-22:37.3726347,(Seq7|2020-02-28:12.91947166,Seq8|2020-03-12:25.94635638):30.33429383):3.920902379):4.563183615,(Seq9|2020-01-11:0,((Seq10|2020-02-05:0.4225899411,Seq11|2020-02-20:14.77410099):24.86331921,(Seq12|2020-02-26:42.49685008,Seq13|2020-02-11:27.62558968):3.903345901):0.006298130304):3.645164922):0.02948172163,((Seq14|2020-02-08:19.80166567,Seq15|2020-01-25:6.171737902):10.55094651,(Seq16|2020-02-12:34.60040577,(((Seq17|2020-02-06:22.43605672,Seq18|2020-02-21:36.89169839):3.731958734,(Seq19|2020-02-12:16.49290413,Seq20|2020-02-08:12.50041318):15.39079419):2.450596343,((Seq21|2020-02-07:19.89420939,Seq22|2020-02-16:29.07676624):8.998463766,(((Seq23|2020-02-08:25.36490093,(Seq24|2020-02-29:43.3264945,Seq25|2020-02-08:22.72759973):2.631670094):2.114989324,(Seq26|2020-02-06:22.35227106,((Seq27|2020-02-06:18.55289678,Seq28|2020-02-11:24.36873786):1.086449185,((Seq29|2020-02-04:13.76423454,Seq30|2020-02-06:16.0006945):2.76984888,Seq31|2020-02-07:19.37946622):1.429631184):2.596182675):2.534875909):0.8934760909,(Seq32|2020-01-21:2.733129672,(Seq33|2020-02-07:19.87979926,Seq34|2020-03-02:43.73363691):0.04720411632):7.243216409):1.53832954):0.6606277884):0.0543886042):0.3898333738):1.036273744):2.023598229,((Seq35|2020-02-05:20.07027504,Seq36|2020-02-15:30.32740053):6.888975159,Seq37|2020-02-22:43.45783263):4.080866793):0.1463448774):0.8123819103,(((((((Seq38|2020-01-31:12.01566709,Seq39|2020-02-11:23.70868393):3.030920977,(Seq40|2020-02-20:32.01873615,Seq41|2020-02-08:20.2539901):3.393518456):2.239708888,(Seq42|2020-02-09:25.91926248,Seq43|2020-02-11:28.00921421):0.2040004541):2.365457875,Seq44|2020-02-11:30.74357405):3.347717922,(Seq45|2020-02-29:50.06735253,Seq46|2020-02-03:24.86231466):1.731135717):1.411181299,(((((Seq47|2020-02-05:19.49432901,Seq48|2020-02-01:15.33765255):4.361557771,(Seq49|2020-02-06:24.23096877,(Seq50|2020-02-05:14.166047,Seq51|2020-02-10:19.62115193):8.796866701):0.6305453344):1.848752408,(Seq52|2020-02-06:27.0575273,(Seq53|2020-02-08:21.91561109,Seq54|2020-02-06:20.24537853):6.266060267):0.1275729896):0.28583537,(Seq55|2020-02-16:35.7862266,(Seq56|2020-02-12:27.33219992,Seq57|2020-02-06:21.05633759):4.096235287):1.532845276):3.510461857,((Seq58|2020-02-05:22.38349413,Seq59|2020-02-08:25.85484596):4.114340035,(((Seq60|2020-02-23:27.60288855,Seq61|2020-02-24:28.94842794):12.90869,Seq62|2020-02-11:29.32904824):3.261122955,(Seq63|2020-02-25:44.54816924,(Seq64|2020-02-12:27.69553666,Seq65|2020-03-21:65.70139064):4.020074872):1.732033531):0.4419218986):2.877410112):0.06098655677):0.02283696186,((Seq66|2020-02-09:11.30328503,Seq67|2020-02-10:12.45718306):18.1585782,(Seq68|2020-02-16:35.78310167,((Seq69|2020-01-30:17.59111522,(Seq70|2020-01-23:3.604807511,Seq71|2020-02-08:19.6335634):6.32472833):1.193684908,(Seq72|2020-01-29:17.33246977,(Seq73|2020-02-06:22.87107127,(Seq74|2020-02-02:12.94699776,Seq75|2020-02-20:31.23877592):6.366885112):2.386667031):0.08049274066):0.1077390956):1.14295854):3.811410345):2.126531831):3.716150826;
+run_epifusion("input.xml", "output")
 ```
+
+## Step 3: Adjust the XML file with better parameterisation
+To fix the parameterisation issue, we should adjust our XML file manually. Open the `input.xml` file that we created in Step 1, which will be in your working directory. Let's scroll down to the prior specification of `phi` and `psi`, the case and genomic sampling rates respectively. We don't indicate to our model to expect any change in these rates over time (`<stepchange>false</stepchange>`). We should probably change this!
+
+Here's what we have initially:
+```
+<psi>
+  <stepchange>false</stepchange>
+  <disttype>TruncatedNormal</disttype>
+  <mean>0.001</mean>
+  <standarddev>0.0005</standarddev>
+  <lowerbound>0.0</lowerbound>
+</psi>
+<phi>
+  <stepchange>false</stepchange>
+  <disttype>TruncatedNormal</disttype>
+  <mean>0.02</mean>
+  <standarddev>0.01</standarddev>
+  <lowerbound>0.0</lowerbound>
+</phi>
+```
+
+Let's introduce a step-change where we expect psi to increase 10x at a specific time (day 35). First we set stepchange to true, then add changetime and distribs tags, inside which we set individual priors for the rates in each interval, and the interval times. These are now wrapped in tags <x[n]>, starting at n=0 and counting up for every extra interval or rate you are adding. You can specify as many changetimes as you like, but you should have one more distribs element than the number of changetime elements. For our example, we just need one changetime, which we fix (`<disttype>FixedParameter</disttype>`) at 35. The psi parameter now looks like this:
+
+```
+<psi>
+  <stepchange>true</stepchange>
+  <changetime>
+    <x0>
+      <disttype>FixedParameter</disttype>
+      <value>35</value>
+    </x0>
+  </changetime>
+  <distribs>
+    <x0>
+      <disttype>TruncatedNormal</disttype>
+      <mean>0.00025</mean>
+      <standarddev>0.00005</standarddev>
+      <lowerbound>0.0</lowerbound>
+    </x0>
+    <x1>
+      <disttype>TruncatedNormal</disttype>
+      <mean>0.0025</mean>
+      <standarddev>0.0005</standarddev>
+      <lowerbound>0.0</lowerbound>
+    </x1>
+  </distribs>
+</psi>
+```
+
+Note I also changed the initial psi value from `0.001` to `0.00025`. This is because the default priors in the XML was incorrect not only in not including the step change, but also in the prior value itself - this is closer to what we know about how the data was generated.
+
+Let's make the same changes for phi, both introducing the step change and also making the prior values more accurate:
+
+```
+<phi>
+  <stepchange>true</stepchange>
+  <changetime>
+    <x0>
+      <disttype>FixedParameter</disttype>
+      <value>35</value>
+    </x0>
+  </changetime>
+  <distribs>
+    <x0>
+      <disttype>TruncatedNormal</disttype>
+      <mean>0.005</mean>
+      <standarddev>0.002</standarddev>
+      <lowerbound>0.0</lowerbound>
+    </x0>
+    <x1>
+      <disttype>TruncatedNormal</disttype>
+      <mean>0.05</mean>
+      <standarddev>0.02</standarddev>
+      <lowerbound>0.0</lowerbound>
+    </x1>
+  </distribs>
+</phi>
+```
+
+## Step 4: Try again with our better parameterisation
+When you've edited the XML input file and saved the new version, we can rerun the analysis and see if there's an improvement. To run fully it should take around 25 minutes.
+
+```
+run_epifusion("input.xml", "output")
+```
+
+## Step 5: Loading Raw EpiFusion Results
+Now we can load the raw results of our EpiFusion analysis into our R session. This function loads the raw posterior samples for each chain and some other information such as the number of chains etc into our session. We use the `load_raw_epifusion()` function for this, which takes a path to an output folder as it's input. We have 'example_input' as the file path for now, which points to an example output file we've included in the tutorial folder incase you don't want to wait for EpiFusion to finish. If you want to continue with your own output, and you've used this tutorial, just change it to the path to the most recent folder with the 'output' prefix.
+
+```
+raw_epifusion_output <- load_raw_epifusion("example_output/")
+```
+
+The resulting output is a large list with:
+1. The number of chains
+2. The number of samples per chain
+3. The likelihoods of each chain at each sampled step
+4. The acceptance rate of each chain between samples
+5. Posterior samples of infection trajectories per chain
+6. Posterior samples of rt trajectories per chain
+7. Posterior samples of parameter values per chain
+8. Simulated case incidence (if it's a combined or epi only analysis)
+
+### Step 5.1 Checking convergence
+
+Next we will take a look at the trace plots of the chain likelihood, to check that the model has run nicely. For this we can use the `plot_likelihood_trace` function, which takes the raw epifusion object as its input.
+
+```
+plot_likelihood_trace(raw_epifusion_output)
+```
+
+![Screenshot 2024-06-04 at 15 55 50](https://github.com/ciarajudge/EpiFusion/assets/13772991/5a37678f-0846-4c63-a3fb-cbd67db1b42b)
+
+Have a look at the likelihood trace for each chain run. They should start in different places but eventually converge to roughly the same value. Keep an eye out for chains getting stuck (staying at the same value for a long time). This does happen occassionally, and we are working on introducing adaptive Metropolis Hastings MCMC sampling to EpiFusion to fix this. Once you have had a look at the trace plot you can choose what proportion of each chain to discard as burn-in. EpiFusion models tend to converge relatively quickly, so the default in this document will be 10%. However, you can edit this as needed.
+
+```
+burn_in <- 0.2
+```
+
+### Step 5.2 Extracting your posterior minus burn-in
+Now that we have decided on the proportion of samples to discard as burn-in, we can parse the raw output into a more useful format. We do this with the `extract_posterior_epifusion()` function which takes the raw input and a proportion to discard as burn in as its arguments:
+
+```{r extract_posterior}
+final_outputs <- extract_posterior_epifusion(raw_epifusion_output, burn_in)
+```
+
+This function produces infection and Rt trajectory and parameter posteriors. For the trajectories, the samples (minus the burn-in and with aggregated across chains) are provided, along with mean trajectories and 95%, 88% and 66% HPD intervals. For the parameters, the samples are provided and Rhat and Effective Sample Sizes for each parameter to help assess convergence and mixing. We'll see a warning that says 'no variability observed in a parameter; setting batch size to 0' when you run this function, because we have some fixed parameters in our analysis. Don't worry about this - this just means it's not possible to compute an Rhat value for chains with constant equal values.
+
+### Step 5.3 Examining infection trajectory posteriors
+We can use an EpiFusion function, `trajectory_table` along with the date we started our model from, to create a table that is perfect for plotting:
+
+```{r plot_trajectories}
+trajectorytable <- trajectory_table(final_outputs, "2020-01-01")
+
+ggplot(trajectorytable, aes(x = Time)) +
+  geom_line(aes(y = Mean_Infected), col = "#2aac6d")+
+  geom_ribbon(aes(ymin = Lower95_Infected, ymax = Upper95_Infected), fill = "#2aac6d", alpha = 0.3) +
+  geom_ribbon(aes(ymin = Lower88_Infected, ymax = Upper88_Infected), fill = "#2aac6d", alpha = 0.3) +
+  geom_ribbon(aes(ymin = Lower66_Infected, ymax = Upper66_Infected), fill = "#2aac6d", alpha = 0.3)
+
+```
+![Screenshot 2024-06-04 at 15 56 30](https://github.com/ciarajudge/EpiFusion/assets/13772991/3b1328d8-ce2e-48ca-90b5-f2d9adfac3de)
+
+
+### Step 5.4 Examining R(t) trajectory posteriors
+Now let's look at the same plot, but for Rt. We can use the same `trajectorytable` as before, and just slightly adjust the same plotting code:
+
+```{r plot_rttrajectories}
+ggplot(trajectorytable, aes(x = Time)) +
+  geom_line(aes(y = Mean_Rt), col = "#2aac6d")+
+  geom_ribbon(aes(ymin = Lower95_Rt, ymax = Upper95_Rt), fill = "#2aac6d", alpha = 0.3) +
+  geom_ribbon(aes(ymin = Lower88_Rt, ymax = Upper88_Rt), fill = "#2aac6d", alpha = 0.3) +
+  geom_ribbon(aes(ymin = Lower66_Rt, ymax = Upper66_Rt), fill = "#2aac6d", alpha = 0.3)
+
+```
+
+![Screenshot 2024-06-04 at 15 56 54](https://github.com/ciarajudge/EpiFusion/assets/13772991/5b14bd05-a69d-4e0d-864e-62577f52b362)
+
+
 
