@@ -21,7 +21,7 @@ prepare_epifusion_data(tree, incidence, as.Date("2020-01-01"))
 ```
 
 ## Step 2: Run our initial parameter file
-Next let's have a look at how this analysis, with our data and default parameterisation, runs. Luckily there is a function in the `EpiFusionUtilities` package which allows you to run the program from within R. This function, `run_epifusion()`, takes the path to an EpiFusion XML file, and the name of your desired output folder, as its arguments. NOTE: this function assumes you have java installed and it is executable from the command line with the command `java`.
+Next let's have a look at how this analysis, with our data and default parameterisation, runs. Luckily there is a function in the `EpiFusionUtilities` package which allows you to run the program from within R. This function, [`run_epifusion()`](https://github.com/ciarajudge/EpiFusionUtilities/wiki/run_epifusion()), takes the path to an EpiFusion XML file, and the name of your desired output folder, as its arguments. NOTE: this function assumes you have java installed and it is executable from the command line with the command `java`.
 
 You'll find, if this example even runs at all (i.e. successfully initialises past -Infinity), that the parameterisation seems very poorly suited - either the program will 'hang' at -Infinity or it will reject many steps and overall gather a very poor posterior. This is because in our example, on February 4th (Day 35 of the 'outbreak') there was a huge increase (~10 fold) in sampling of both cases and genomic sequences, which we have not parameterised for at all. Also, the sampling values early in the epidemic were too high anyway given our prior knowledge about how the data was generated.
 
@@ -50,7 +50,7 @@ Here's what we have initially:
 </phi>
 ```
 
-Let's introduce a step-change where we expect psi to increase 10x at a specific time (day 35). First we set stepchange to true, then add changetime and distribs tags, inside which we set individual priors for the rates in each interval, and the interval times. These are now wrapped in tags <x[n]>, starting at n=0 and counting up for every extra interval or rate you are adding. You can specify as many changetimes as you like, but you should have one more distribs element than the number of changetime elements. For our example, we just need one changetime, which we fix (`<disttype>FixedParameter</disttype>`) at 35. The psi parameter now looks like this:
+Let's introduce a step-change where we expect psi to increase 10x at a specific time (day 35). First we set stepchange to true, then add changetime and distribs tags, inside which we set individual priors for the rates in each interval, and the interval times. These are now wrapped in tags <x[n]>, starting at n=0 and counting up for every extra interval or rate you are adding. You can specify as many changetimes as you like, but you should have one more distribs element than the number of changetime elements. For more on parameterising priors with change times, [look here](https://github.com/ciarajudge/EpiFusion/wiki/EpiFusion-XML-Explained#introducing-rate-changes). For our example, we just need one changetime, which we fix (`<disttype>FixedParameter</disttype>`) at 35. The psi parameter now looks like this:
 
 ```
 <psi>
@@ -116,7 +116,7 @@ run_epifusion("input.xml", "output")
 ```
 
 ## Step 5: Loading Raw EpiFusion Results
-Now we can load the raw results of our EpiFusion analysis into our R session. This function loads the raw posterior samples for each chain and some other information such as the number of chains etc into our session. We use the `load_raw_epifusion()` function for this, which takes a path to an output folder as it's input. We have 'example_input' as the file path for now, which points to an example output file we've included in the tutorial folder incase you don't want to wait for EpiFusion to finish. If you want to continue with your own output, and you've used this tutorial, just change it to the path to the most recent folder with the 'output' prefix.
+Now we can load the raw results of our EpiFusion analysis into our R session. This function loads the raw posterior samples for each chain and some other information such as the number of chains etc into our session. We use the [`load_raw_epifusion()`](https://github.com/ciarajudge/EpiFusionUtilities/wiki/load_raw_epifusion()) function for this, which takes a path to an output folder as it's input. We have 'example_input' as the file path for now, which points to an example output file we've included in the tutorial folder incase you don't want to wait for EpiFusion to finish. If you want to continue with your own output, and you've used this tutorial, just change it to the path to the most recent folder with the 'output' prefix.
 
 ```
 raw_epifusion_output <- load_raw_epifusion("example_output/")
@@ -134,7 +134,7 @@ The resulting output is a large list with:
 
 ### Step 5.1 Checking convergence
 
-Next we will take a look at the trace plots of the chain likelihood, to check that the model has run nicely. For this we can use the `plot_likelihood_trace` function, which takes the raw epifusion object as its input.
+Next we will take a look at the trace plots of the chain likelihood, to check that the model has run nicely. For this we can use the [`plot_likelihood_trace`](https://github.com/ciarajudge/EpiFusionUtilities/wiki/plot_likelihood_trace()) function, which takes the raw epifusion object as its input.
 
 ```
 plot_likelihood_trace(raw_epifusion_output)
@@ -149,7 +149,7 @@ burn_in <- 0.2
 ```
 
 ### Step 5.2 Extracting your posterior minus burn-in
-Now that we have decided on the proportion of samples to discard as burn-in, we can parse the raw output into a more useful format. We do this with the `extract_posterior_epifusion()` function which takes the raw input and a proportion to discard as burn in as its arguments:
+Now that we have decided on the proportion of samples to discard as burn-in, we can parse the raw output into a more useful format. We do this with the [`extract_posterior_epifusion()`](https://github.com/ciarajudge/EpiFusionUtilities/wiki/extract_posterior_epifusion()) function which takes the raw input and a proportion to discard as burn in as its arguments:
 
 ```{r extract_posterior}
 final_outputs <- extract_posterior_epifusion(raw_epifusion_output, burn_in)
@@ -158,7 +158,7 @@ final_outputs <- extract_posterior_epifusion(raw_epifusion_output, burn_in)
 This function produces infection and Rt trajectory and parameter posteriors. For the trajectories, the samples (minus the burn-in and with aggregated across chains) are provided, along with mean trajectories and 95%, 88% and 66% HPD intervals. For the parameters, the samples are provided and Rhat and Effective Sample Sizes for each parameter to help assess convergence and mixing. We'll see a warning that says 'no variability observed in a parameter; setting batch size to 0' when you run this function, because we have some fixed parameters in our analysis. Don't worry about this - this just means it's not possible to compute an Rhat value for chains with constant equal values.
 
 ### Step 5.3 Examining infection trajectory posteriors
-We can use an EpiFusion function, `trajectory_table` along with the date we started our model from, to create a table that is perfect for plotting:
+We can use an EpiFusionUtilities function, [`trajectory_table`](https://github.com/ciarajudge/EpiFusionUtilities/wiki/trajectory_table()) along with the date we started our model from, to create a table that is perfect for plotting:
 
 ```{r plot_trajectories}
 trajectorytable <- trajectory_table(final_outputs, "2020-01-01")
