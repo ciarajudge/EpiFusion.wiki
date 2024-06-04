@@ -1,7 +1,17 @@
 In this tutorial we will go through the process of starting with a time-scaled phylogenetic tree (with dated tips) and case incidence data, and creating an XML file to run an EpiFusion analysis. We'll start with a basic parameterisation, before doing up a more advanced parameterisation to better reflect what we know about how the data was collected. All the 'coding' will be done in R, and you can follow the steps of the Rmd script in the Tutorial_2 folder, however we outline the key steps here too.
 
+### Install EpiFusionUtilities
+The first step is to install EpiFusionUtilities from Github (if you haven't done so already).
+
+```
+devtools::install_github("https://github.com/ciarajudge/EpiFusionUtilities")
+library(EpiFusionUtilities)
+```
+
 ## The Data
-Below data from a simulated outbreak, beginning on January 1st 2020. In this simulated outbreak, sampling of both genomic sequences and cases was very low for the first 5 weeks, followed by a dramatic scale up in sampling.
+In the folder for this tutorial you'll find data from a simulated outbreak, beginning on January 1st 2020. In this simulated outbreak, sampling of both genomic sequences and cases was very low for the first 5 weeks, followed by a dramatic scale up in sampling. We'll load it in to our R session and plot it.
+
+![Screenshot 2024-06-04 at 15 51 50](https://github.com/ciarajudge/EpiFusion/assets/13772991/442ac576-4556-45da-8da3-8ea58e6f0550)
 
 ## Step 1: Prep Tree and Incidence for EpiFusion
 First we'll prep the data to into EpiFusion friendly format using a helpful EpiFusionUtilities function.
