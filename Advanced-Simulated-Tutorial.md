@@ -14,7 +14,7 @@ In the folder for this tutorial you'll find data from a simulated outbreak, begi
 ![Screenshot 2024-06-04 at 15 51 50](https://github.com/ciarajudge/EpiFusion/assets/13772991/442ac576-4556-45da-8da3-8ea58e6f0550)
 
 ## Step 1: Prep tree and incidence for EpiFusion
-First we'll prep the data to into EpiFusion friendly format using a helpful EpiFusionUtilities function, `prepare_epifusion_data`. This function takes your tree object, case incidence object and the date from which you want to start modelling and creates an XML file with your prepped data inside and default EpiFusion parameters inside your current working directory. This file is called 'input.xml' by default but can be renamed to whatever you like.
+First we'll prep the data to into EpiFusion friendly format using a helpful EpiFusionUtilities function, [`prepare_epifusion_data`](https://github.com/ciarajudge/EpiFusionUtilities/wiki/prepare_epifusion_data()). This function takes your tree object, case incidence object and the date from which you want to start modelling and creates an XML file with your prepped data inside and default EpiFusion parameters inside your current working directory. This file is called 'input.xml' by default but can be renamed to whatever you like.
 
 ``` 
 prepare_epifusion_data(tree, incidence, as.Date("2020-01-01"))
