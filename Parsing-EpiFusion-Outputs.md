@@ -16,6 +16,7 @@ We have an R package on GitHub called '[EpiFusionUtilities](https://github.com/c
 ```
 devtools::install_github("https://github.com/ciarajudge/EpiFusionUtilities")
 ```
+For more on EpiFusionUtilities, [visit the project wiki](https://github.com/ciarajudge/EpiFusionUtilities/wiki).
 
 # Main EpiFusionUtilities Functions
 
