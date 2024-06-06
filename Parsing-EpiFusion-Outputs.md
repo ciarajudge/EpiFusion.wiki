@@ -18,7 +18,7 @@ devtools::install_github("https://github.com/ciarajudge/EpiFusionUtilities")
 ```
 For more on EpiFusionUtilities, [visit the project wiki](https://github.com/ciarajudge/EpiFusionUtilities/wiki).
 
-# Main EpiFusionUtilities Functions
+# Main EpiFusionUtilities Functions for Parsing Outputs
 
 ### `load_raw_epifusion("path_to_outputfolder")`
 * _Description:_ Loads an R list with the full posterior trajectory samples, parameter samples, likelihoods and acceptance rates for all chains.
