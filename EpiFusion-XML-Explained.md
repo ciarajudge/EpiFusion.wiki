@@ -58,7 +58,7 @@ The analysis block is another block you probably won't have to change from the d
     <endTime>null</endTime>
   </analysis>
 ```
-Most analyses will use `looseformbeta` as the type. This means you don't want to set any expectations for the movements beta (the daily rate of infection) will make. So, each particle in the particle filter will each have their own beta, which will vary over time in a random walk and yield a unique beta trajectory (you can parameterise the nature of this random walk in `priors`). You can learn more about the different options for fitting beta through time [here](https://github.com/ciarajudge/EpiFusion/wiki/Options-for-Fitting-Beta).
+Most analyses will use `looseformbeta` as the type. This means you don't want to set any expectations for the movements beta (the daily rate of infection) will make. So, each particle in the particle filter will each have their own beta, which will vary over time in a random walk and yield a unique beta trajectory (you can parameterise the nature of this random walk in `priors`).
 
 You can also specify the `start` and `end` time of the analysis (in days) if you have data covering a timeframe longer than what you are interested in - this is mainly for epi only analyses.
 
