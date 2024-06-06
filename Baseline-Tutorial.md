@@ -37,6 +37,13 @@ EpiFusion will also save a copy of the parameter file used to the output folder,
 There is an `.Rmd` file called [baseline_tutorial.Rmd](https://github.com/ciarajudge/EpiFusion/blob/main/examples/Tutorial_1/baseline_tutorial.Rmd) available in the examples folder that will walk you through parsing the outputs of your EpiFusion run. You will use functions from from the [EpiFusionUtilities](https://github.com/ciarajudge/EpiFusionUtilities) package, and you can also find information on parsing the output in the [Parsing EpiFusion Outputs](https://github.com/ciarajudge/EpiFusion/wiki/Parsing-EpiFusion-Outputs) section of the wiki. The Rmd file will walk you through the following steps:
 
 ### 4.1 Loading Raw Input
+The first step is to install EpiFusionUtilities from Github (if you haven't done so already).
+
+```
+devtools::install_github("https://github.com/ciarajudge/EpiFusionUtilities")
+library(EpiFusionUtilities)
+```
+
 Here we load the raw results of our EpiFusion analysis into our R session. This function loads the raw posterior samples for each chain and some other information such as the number of chains etc into our session. We use the `load_raw_epifusion()` function for this, which takes a path to an output folder as it's input:
 
 ```
