@@ -1,4 +1,4 @@
-This is a short tutorial to introduce you to using EpiFusion. The materials for this tutorial are in the [examples](https://github.com/ciarajudge/EpiFusion/tree/main/examples) folder of the GitHub Repository.
+This is a short tutorial to introduce you to using EpiFusion. The materials for this tutorial are in the [examples/Tutorial_1](https://github.com/ciarajudge/EpiFusion/tree/main/examples/Tutorial_1) folder of the GitHub Repository.
 
 ## 1. Download an EpiFusion jar file
 Go to the [Releases](https://github.com/ciarajudge/EpiFusion/releases) page of the EpiFusion Github repo and download the [latest executable jar file](https://github.com/ciarajudge/EpiFusion/releases/tag/v0.0.4). Place this file either in your working directory, or somewhere you will be able to point to from your working directory.
@@ -76,7 +76,7 @@ final_outputs <- extract_posterior_epifusion(raw_epifusion_output, burn_in)
 This function produces infection and Rt trajectory and parameter posteriors. For the trajectories, the samples (minus the burn-in and with aggregated across chains) are provided, along with mean trajectories and 95%, 88% and 66% HPD intervals. For the parameters, the samples are provided and Rhat and Effective Sample Sizes for each parameter to help assess convergence and mixing. If you have any fixed parameters you will get a warning that says 'no variability observed in a parameter; setting batch size to 0' when you run this function. Don't worry about this - this just means it's not possible to compute an Rhat value for chains with constant equal values. However, if this comes up for an analysis with no fixed parameters, you may have convergence issues - check the likelihood trace to further examine this.
 
 ### 4.4 Plotting the trajectory posteriors
-It can be difficult to get a sense for what the trajectories are really saying in table form, so let's plot them ggplot. We already have the mean and HPD intervals, which makes it easy to put them into a table and plot them.
+It can be difficult to get a sense for what the trajectories are really saying in table form, so let's plot them ggplot. We already have the mean and HPD intervals, which makes it easy to put them into a table and plot them. We can also do this using the [`trajectory_table()`](https://github.com/ciarajudge/EpiFusionUtilities/wiki/trajectory_table()) `EpiFusionUtilities function.
 
 ```
 trajectorytable <- data.frame(Time = 1:length(final_outputs$infection_trajectories$mean_infection_trajectory),
@@ -111,7 +111,11 @@ ggplot(trajectorytable, aes(x = Time)) +
 
 <img width="710" alt="Screenshot 2024-05-15 at 15 25 53" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/b6045bac-e057-45af-813c-f540595405e0">
 
-The process of making this table is quite arduous - we'll shortly add a function to EpiFusionUtilities that can do it for you!
+The process of making this table manually is quite arduous - the ['trajectory_table()'](https://github.com/ciarajudge/EpiFusionUtilities/wiki/trajectory_table()) EpiFusionUtilities function can do it for you!
+
+```
+trajectorytable <- trajectory_table(final_outputs)
+```
 
 
 ### 4.5 Examining parameter posteriors
