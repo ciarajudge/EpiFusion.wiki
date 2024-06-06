@@ -16,7 +16,7 @@ java -jar EpiFusion.jar parameterfilename.xml
 Alternatively, if you have the R package EpiFusionUtilities installed, it's possible to run EpiFusion from inside your R session with the function [`run_epifusion()`](https://github.com/ciarajudge/EpiFusionUtilities/wiki/run_epifusion()). It still uses java, so you'll still need to have it installed, but it might be slightly more intuitive for some users.
 
 ### Interpreting EpiFusion Output
-EpiFusion will create a directory within your working directory that corresponds to the 'fileBase' parameter in your EpiFusion xml file. For every MCMC chain, there will be 6 output files: likelihoods, acceptance, betas, params, rt, and trajectories. We have a number of useful R functions for parsing EpiFusion output available in the [EpiFusionUtilities R package](https://github.com/ciarajudge/EpiFusionUtilities), which can be installed via devtools using the R command `install::devtools('EpiFusionUtilities')`.
+EpiFusion will create a directory within your working directory that corresponds to the 'fileBase' parameter in your EpiFusion xml file. For every MCMC chain, there will be 6 output files: likelihoods, acceptance, betas, params, rt, and trajectories. We have a number of useful R functions for parsing EpiFusion output available in the [EpiFusionUtilities R package](https://github.com/ciarajudge/EpiFusionUtilities), which can be installed via devtools using the R command `devtools::install_github('EpiFusionUtilities')`.
 
 ### Tutorials
 To get to grips with how EpiFusion works, it might be useful to follow some tutorials:
