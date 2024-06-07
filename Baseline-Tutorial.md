@@ -135,8 +135,8 @@ Another interesting thing to look at are the posteriors of the parameters of the
 ggplot(data.frame(psi = final_outputs$parameters$psi$samples), aes(x = psi)) +
   geom_density()
 ```
+<img width="705" alt="Screenshot 2024-06-07 at 17 05 19" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/b4e49a9b-5ee4-4e02-9df1-5dee0457a471">
 
-<img width="704" alt="Screenshot 2024-05-15 at 15 25 27" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/a7cdef1a-4255-4418-b3e2-38f0e89591eb">
 
 We can also get some other statistics for psi:
 
