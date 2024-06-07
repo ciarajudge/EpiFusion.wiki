@@ -116,7 +116,10 @@ ggplot(trajectorytable, aes(x = Time)) +
 
 ```
 
-<img width="710" alt="Screenshot 2024-05-15 at 15 25 53" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/b6045bac-e057-45af-813c-f540595405e0">
+<img width="712" alt="Screenshot 2024-06-07 at 17 03 42" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/71a1a541-a720-4632-a4ec-fcfd95d28127">
+
+<img width="705" alt="Screenshot 2024-06-07 at 17 04 01" src="https://github.com/ciarajudge/EpiFusion/assets/13772991/018d2759-a858-470f-bf4a-7a55b975c1e0">
+
 
 The process of making this table manually is quite arduous - the ['trajectory_table()'](https://github.com/ciarajudge/EpiFusionUtilities/wiki/trajectory_table()) EpiFusionUtilities function can do it for you!
 
