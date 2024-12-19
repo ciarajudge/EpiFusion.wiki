@@ -344,7 +344,7 @@ And here's an example of how each of them could be parameterised:
       </exampleparam>
 ```
 
-#### Parameterising beta
+### Parameterising beta
 
 For `looseformbeta` or `linearsplinebeta` analyses types, which we recommend using most of the time, you'll also need to provide an `initialBeta` parameter and `betaJitter`, which gives particles their initial beta value, and specifies the 'freedom' of the random walk (or slope of splines). Those will look like this:
 
@@ -388,7 +388,7 @@ parameters of the inverse logistic curve:
       </c>
 ```
 
-#### Introducing rate changes
+### Introducing rate changes
 
 The previous examples showed had the rates as constant over time
 (`stepchange = false`). When you introduce a step-change by changing the
