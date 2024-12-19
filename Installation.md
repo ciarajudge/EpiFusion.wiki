@@ -1,3 +1,11 @@
+## Downloading with EpiFusionUtilities
+If you wish to exclusively use EpiFusion within R, it is possible to do so through the [`EpiFusionUtilities`](https://github.com/ciarajudge/EpiFusionUtilities) R package, which comes with the latest stable version of EpiFusion and is callable from R with the function `run_epifusion()`. `EpiFusionUtilities` is installable using devtools with the R command:
+
+```
+devtools::install_github("https://github.com/ciarajudge/EpiFusionUtilities")
+```
+
+## Manually downloading the executable file
 To install EpiFusion, go to the [releases page](https://github.com/ciarajudge/EpiFusion/releases) of the Github repository and download the latest executable (jar) file. It really is that simple - you can start using the program straight away by running the file with Java. Consider carefully which directory you place the file in, as every time you wish to use EpiFusion you'll have to call it with its file path. You can also call EpiFusion from any working directory on your system by creating a symbolic link.
 
 ### Creating a symbolic link
