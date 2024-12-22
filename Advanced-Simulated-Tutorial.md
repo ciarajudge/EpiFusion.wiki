@@ -1,3 +1,6 @@
+
+## NOTE: This tutorial is deprecated as of December 2024
+
 In this tutorial we will go through the process of starting with a time-scaled phylogenetic tree (with dated tips) and case incidence data, and creating an XML file to run an EpiFusion analysis. We'll start with a basic parameterisation, before doing up a more advanced parameterisation to better reflect what we know about how the data was collected. All the 'coding' will be done in R, and you can follow the steps of the [Rmd script](https://github.com/ciarajudge/EpiFusion/blob/main/examples/Tutorial_2/Tutorial_2.Rmd) in the [Tutorial_2](https://github.com/ciarajudge/EpiFusion/tree/main/examples/Tutorial_2) folder, however we outline the key steps here too.
 
 ### Install EpiFusionUtilities
