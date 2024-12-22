@@ -18,9 +18,5 @@ Alternatively, if you have the R package EpiFusionUtilities installed, it's poss
 ### Interpreting EpiFusion Output
 EpiFusion will create a directory within your working directory that corresponds to the 'fileBase' parameter in your EpiFusion xml file. For every MCMC chain, there will be output files including: likelihoods, acceptance, betas, params, rt, and trajectories. We have a number of useful R functions for parsing EpiFusion output available in the [EpiFusionUtilities R package](https://github.com/ciarajudge/EpiFusionUtilities), which can be installed via devtools using the R command `devtools::install_github("https://github.com/ciarajudge/EpiFusionUtilities")`.
 
-### Tutorials
-To get to grips with how EpiFusion works, it might be useful to follow some tutorials:
-
-* [Tutorial 1 - Running an Existing XML ](https://github.com/ciarajudge/EpiFusion/wiki/Baseline-Tutorial) will guide you through the process of running the EpiFusion program with an existing EpiFusion XML parameter file (provided for you). We then go through how to use the [EpiFusionUtilities R package](https://github.com/ciarajudge/EpiFusionUtilities) to parse through the results, and plot them.
-* [Tutorial 2 - Setting up an XML with more advanced priors ](https://github.com/ciarajudge/EpiFusion/wiki/Advanced-Simulated-Tutorial) will show you how to take a tree and case incidence data, and create an EpiFusion XML parameter file from 'scratch' (we'll fill out a template). We'll also go through how to set out a slightly more complex parameterisation, where the data has a step-change in sampling rate.
-* [Tutorial 3 - Running EpiFusion on Real Data ](https://github.com/ciarajudge/EpiFusion/wiki/Real-Data-Tutorial): lays out the code for using EpiFusion to model Rt of Ebola Virus in Sierra Leone, as shown in our latest paper.
+### Tutorial
+We provide a start to finish tutorial on using EpiFusion and EpiFusionUtilities together to analyse a dataset [here](https://github.com/ciarajudge/EpiFusion/wiki/Full-Workflow-Tutorial)
