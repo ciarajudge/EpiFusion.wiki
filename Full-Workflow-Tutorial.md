@@ -1,4 +1,6 @@
-In this example, we will use a baseline simulated dataset to show a full workflow using the EpiFusion Framework: (i) data preparation (ii) prior and parameter specification (iii) running EpiFusion (iv) parsing and plotting output. We will use the EpiFusionUtilities R package, which can be installed using devtools:
+In this example, we will use a baseline simulated dataset to show a full workflow using the EpiFusion Framework: (i) data preparation (ii) prior and parameter specification (iii) running EpiFusion (iv) parsing and plotting output. This tutorial is also outlined in the [F1000 Publication 'The EpiFusion Analysis Framework for joint phylodynamic and epidemiological analysis of outbreak characteristics'](https://f1000research.com/articles/14-345/v1) 
+
+We will use the EpiFusionUtilities R package, which can be installed using devtools:
 
 ```
 devtools::install_github("https://github.com/ciarajudge/EpiFusionUtilities")
